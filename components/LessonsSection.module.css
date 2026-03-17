@@ -1,0 +1,239 @@
+.section {
+  padding: 5rem 0;
+  background: transparent;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 4rem;
+  text-shadow: 0 0 30px rgba(96, 165, 250, 0.4);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: linear-gradient(135deg, rgba(15, 15, 20, 0.9) 0%, rgba(30, 58, 95, 0.8) 100%);
+  border: 1px solid rgba(30, 58, 95, 0.4);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 0 rgba(30, 58, 95, 0);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(30, 58, 95, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  filter: blur(10px);
+}
+
+.card.unlocked:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 50px rgba(30, 58, 95, 0.5), 0 0 60px rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.6);
+}
+
+.card.unlocked:hover::before {
+  opacity: 1;
+}
+
+.card.unlocked:hover::after {
+  opacity: 1;
+}
+
+.card.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, rgba(10, 10, 15, 0.7) 0%, rgba(15, 15, 20, 0.7) 100%);
+  border-color: rgba(30, 58, 95, 0.2);
+}
+
+.card.completed {
+  border: 2px solid rgba(72, 187, 120, 0.6);
+  background: linear-gradient(135deg, rgba(15, 15, 20, 0.95) 0%, rgba(30, 58, 95, 0.9) 100%);
+  box-shadow: 0 8px 30px rgba(72, 187, 120, 0.3), 0 0 40px rgba(72, 187, 120, 0.1);
+}
+
+.card.completed::after {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  opacity: 0.3;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.lockIcon {
+  color: rgba(160, 174, 192, 0.5);
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 10px rgba(160, 174, 192, 0.3));
+}
+
+.videoPlaceholder {
+  width: 140px;
+  height: 90px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 8px 25px rgba(30, 58, 95, 0.6), 0 0 30px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s ease;
+}
+
+.card.unlocked:hover .videoPlaceholder {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(30, 58, 95, 0.8), 0 0 50px rgba(59, 130, 246, 0.6);
+}
+
+.lessonTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.lessonDescription {
+  font-size: 1rem;
+  color: rgba(226, 232, 240, 0.8);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.status {
+  margin-top: 1rem;
+}
+
+.openBadge {
+  display: inline-block;
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(30, 58, 95, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.card.unlocked:hover .openBadge {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.7), 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+.lockedBadge {
+  display: inline-block;
+  background: rgba(15, 15, 20, 0.7);
+  color: rgba(226, 232, 240, 0.5);
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(30, 58, 95, 0.3);
+}
+
+.completedBadge {
+  display: inline-block;
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4), 0 0 20px rgba(72, 187, 120, 0.2);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .title {
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+
+  .lessonTitle {
+    font-size: 1.4rem;
+  }
+
+  .lessonDescription {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,277 @@
+.section {
+  padding: 5rem 0;
+  background: transparent;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.profileCard {
+  max-width: 550px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(15, 15, 20, 0.95) 0%, rgba(30, 58, 95, 0.9) 100%);
+  border: 1px solid rgba(30, 58, 95, 0.4);
+  border-radius: 28px;
+  padding: 3.5rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5), 0 0 60px rgba(30, 58, 95, 0.2);
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.profileCard::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(30, 58, 95, 0.15) 0%, transparent 70%);
+  animation: rotateGlow 20s linear infinite;
+}
+
+@keyframes rotateGlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profileImageContainer {
+  margin-bottom: 1.5rem;
+}
+
+.profileImageWrapper {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  padding: 5px;
+  margin: 0 auto;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.profileImageWrapper:hover {
+  transform: scale(1.08) rotate(5deg);
+}
+
+.profileImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* מסגרות לפי ליגות */
+.league1Border {
+  border: 4px solid rgba(226, 232, 240, 0.4);
+  box-shadow: 0 4px 20px rgba(226, 232, 240, 0.2), 0 0 30px rgba(226, 232, 240, 0.1);
+}
+
+.league2Border {
+  border: 4px solid rgba(192, 192, 192, 0.6);
+  box-shadow: 0 4px 25px rgba(192, 192, 192, 0.4), 0 0 40px rgba(192, 192, 192, 0.2);
+}
+
+.league3Border {
+  border: 4px solid rgba(168, 168, 168, 0.8);
+  box-shadow: 0 6px 30px rgba(168, 168, 168, 0.5), 0 0 50px rgba(168, 168, 168, 0.3);
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.3) 0%, rgba(168, 168, 168, 0.3) 100%);
+}
+
+.league4Border {
+  border: 4px solid rgba(255, 215, 0, 0.8);
+  box-shadow: 0 8px 35px rgba(255, 215, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.3);
+}
+
+.league5Border {
+  border: 4px solid rgba(255, 215, 0, 1);
+  box-shadow: 0 10px 40px rgba(255, 215, 0, 0.6), 0 0 70px rgba(255, 215, 0, 0.4);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(255, 237, 78, 0.2) 100%);
+}
+
+.league6Border {
+  border: 4px solid rgba(59, 130, 246, 1);
+  box-shadow: 0 12px 50px rgba(30, 58, 95, 0.8), 0 0 80px rgba(59, 130, 246, 0.6);
+  background: linear-gradient(135deg, rgba(30, 58, 95, 0.4) 0%, rgba(59, 130, 246, 0.4) 50%, rgba(96, 165, 250, 0.4) 100%);
+  animation: premiumGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes premiumGlow {
+  from {
+    box-shadow: 0 12px 50px rgba(30, 58, 95, 0.8), 0 0 80px rgba(59, 130, 246, 0.6);
+  }
+  to {
+    box-shadow: 0 15px 60px rgba(30, 58, 95, 1), 0 0 100px rgba(59, 130, 246, 0.8);
+  }
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 30px rgba(96, 165, 250, 0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.leagueBadge {
+  display: inline-block;
+  background: linear-gradient(135deg, #1e3a5f 0%, #3b82f6 100%);
+  color: white;
+  padding: 0.7rem 2rem;
+  border-radius: 25px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 6px 20px rgba(30, 58, 95, 0.6), 0 0 30px rgba(59, 130, 246, 0.4);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.leagueBadge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(30, 58, 95, 0.8), 0 0 40px rgba(59, 130, 246, 0.6);
+}
+
+.leagueText {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.leagueInfo {
+  font-size: 1.3rem;
+  color: rgba(226, 232, 240, 0.9);
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.progressText {
+  font-size: 1.2rem;
+  color: rgba(226, 232, 240, 0.8);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+.progressBarContainer {
+  margin-bottom: 1.5rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 24px;
+  background: rgba(30, 27, 60, 0.6);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #1e3a5f 0%, #3b82f6 100%);
+  border-radius: 12px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 20px rgba(30, 58, 95, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .profileCard {
+    padding: 2rem 1.5rem;
+  }
+
+  .profileImageWrapper {
+    width: 120px;
+    height: 120px;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .progressText {
+    font-size: 1.1rem;
+  }
+
+  .level {
+    font-size: 1rem;
+  }
+
+  .levelValue {
+    font-size: 1.1rem;
+  }
+}
